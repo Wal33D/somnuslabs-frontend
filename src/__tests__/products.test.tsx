@@ -87,4 +87,15 @@ describe('home product links stay on this site', () => {
       within(openSource).getByRole('link', { name: 'OBD-Droid' }),
     ).toBeInTheDocument();
   });
+
+  test('coming-soon cards show the logos already in public/images', () => {
+    render(<Home />);
+
+    expect(
+      screen.getByRole('img', { name: 'ListingPhoto logo' }),
+    ).toHaveAttribute('src', expect.stringContaining('listingphoto-logo.png'));
+    expect(
+      screen.getByRole('img', { name: 'ListingReels logo' }),
+    ).toHaveAttribute('src', expect.stringContaining('listingreels-logo.png'));
+  });
 });
