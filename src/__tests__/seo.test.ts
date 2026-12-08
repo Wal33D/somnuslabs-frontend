@@ -4,6 +4,7 @@ import { LEGAL_PAGES } from '@/lib/legal';
 import {
   catalog,
   getProduct,
+  liveProducts,
   productDescription,
   productPath,
   productTitle,
@@ -110,6 +111,14 @@ describe('content', () => {
       'https://plantvisionapp.com',
       'https://promptnexus.ai',
     ]);
+  });
+
+  test('every live product has a blog post on the same site', () => {
+    liveProducts.forEach(product => {
+      const post = posts.find(item => item.productUrl === product.href);
+      expect(post?.productUrl).toBe(product.href);
+      expect(post?.cta?.href.startsWith(product.href)).toBe(true);
+    });
   });
 
   test('the PromptNexus post and the product list name the same site', () => {

@@ -323,6 +323,99 @@ export const posts: Post[] = [
     ],
     cta: { label: 'Visit PromptNexus', href: 'https://promptnexus.ai' },
   },
+  {
+    slug: 'deskwork-back-office-for-brokerages',
+    title: 'Deskwork: one back office for independent brokerages',
+    description:
+      'How Deskwork keeps brokerage files, documents, deadlines, commissions and payouts in one place.',
+    date: '2026-12-08',
+    tags: ['Real Estate', 'Brokerage'],
+    excerpt:
+      'Open a file with the agent, the address and the price. Deskwork tracks the documents and deadlines, then emails each agent a statement with the split, fees and cap.',
+    author: 'Somnus Labs',
+    readTimeMinutes: 2,
+    productUrl: 'https://deskworkapp.com',
+    productLabel: 'Deskwork',
+    heroImage: '/images/deskwork-logo.png',
+    canonicalPath: '/blog/deskwork-back-office-for-brokerages',
+    ogTitle: 'Deskwork: a back office for brokerages',
+    ogDescription:
+      'Deskwork runs transactions, documents, deadlines, commissions, payouts and reporting for an independent brokerage.',
+    sections: [
+      {
+        paragraphs: [
+          'Deskwork is one back office for independent real estate brokerages. It covers transactions, documents, deadlines, commissions, payouts and reporting.',
+        ],
+      },
+      {
+        heading: 'What Deskwork covers',
+        bullets: [
+          'One screen to open a file: agent, address, price.',
+          'Agent statements with the split, fees and cap, emailed to each agent.',
+          'Documents, deadlines, commissions, payouts and reporting in the same office.',
+        ],
+      },
+      {
+        heading: 'Who it is for',
+        paragraphs: [
+          'Deskwork is for independent real estate brokerages that want the file, the paperwork and the commission statement in one place.',
+        ],
+      },
+      {
+        heading: 'Getting started',
+        paragraphs: [
+          "Sign up with your brokerage's Google Workspace or a Gmail address at deskworkapp.com. The app is at app.deskworkapp.com.",
+        ],
+      },
+    ],
+    cta: { label: 'Visit Deskwork', href: 'https://deskworkapp.com' },
+  },
+  {
+    slug: 'arv-analyzer-underwrite-a-deal-from-an-address',
+    title: 'ARV Analyzer: underwrite a deal from an address',
+    description:
+      'ARV Analyzer reads an address and returns the after-repair value, a rehab estimate, the maximum offer, a deal score and the exit strategies.',
+    date: '2026-12-08',
+    tags: ['Real Estate', 'AI', 'Investing'],
+    excerpt:
+      'Enter an address and ARV Analyzer returns a deal analysis in under 60 seconds: after-repair value, rehab estimate and maximum allowable offer.',
+    author: 'Somnus Labs',
+    readTimeMinutes: 2,
+    productUrl: 'https://arvanalyzer.com',
+    productLabel: 'ARV Analyzer',
+    heroImage: '/images/arvanalyzer-logo.png',
+    canonicalPath: '/blog/arv-analyzer-underwrite-a-deal-from-an-address',
+    ogTitle: 'ARV Analyzer: a deal analysis from an address',
+    ogDescription:
+      'How investors get an after-repair value, a rehab estimate, a maximum allowable offer and risk flags from one address.',
+    sections: [
+      {
+        paragraphs: [
+          'ARV Analyzer is AI deal underwriting for real estate investors. From an address it returns the after-repair value, a rehab estimate, the maximum allowable offer, a deal score, risk flags and exit strategies.',
+        ],
+      },
+      {
+        heading: 'What you get',
+        bullets: [
+          'A full deal analysis from an address in under 60 seconds.',
+          'After-repair value, a rehab estimate, and the maximum allowable offer.',
+          'A deal score, risk flags and exit strategies.',
+          'Start free.',
+        ],
+      },
+      {
+        heading: 'Who it is for',
+        paragraphs: [
+          'ARV Analyzer is for real estate investors who underwrite a deal from an address before they make an offer.',
+        ],
+      },
+      {
+        heading: 'Getting started',
+        paragraphs: ['Open arvanalyzer.com, enter an address, and start free.'],
+      },
+    ],
+    cta: { label: 'Visit ARV Analyzer', href: 'https://arvanalyzer.com' },
+  },
 ];
 
 export const getPostBySlug = (slug: string) =>

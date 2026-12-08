@@ -10,12 +10,14 @@ import { Header } from '@/components/site/Header';
 export const metadata: Metadata = buildMetadata({
   title: 'Somnus Labs Blog: product notes and launches',
   description:
-    'Notes and launch posts from Somnus Labs on CMAForge, MagicReply, PlantVision and PromptNexus: what each product does and who it is for.',
+    'Launch notes on Deskwork, MagicReply, CMAForge, ARV Analyzer, PlantVision and PromptNexus: what each product does and who it is for.',
   path: '/blog',
   keywords: [
     'Somnus Labs blog',
-    'CMAForge',
+    'Deskwork',
     'MagicReply',
+    'CMAForge',
+    'ARV Analyzer',
     'PlantVision',
     'PromptNexus',
   ],
@@ -127,6 +129,7 @@ const PostCard = ({
           height={250}
           sizes="(max-width: 768px) 100vw, 320px"
           className={`h-full w-full transition duration-300 ease-out ${
+            heroImage.includes('logo') ||
             heroImage.includes('plantvision') ||
             slug.includes('plantvision') ||
             heroImage.includes('promptnexus') ||
@@ -162,8 +165,9 @@ export default function BlogIndex() {
               Launch notes and thinking from the Somnus team
             </h1>
             <p className="text-lg text-muted-foreground">
-              Posts about CMAForge, MagicReply, PlantVision, and PromptNexus:
-              what each product does and who it is for.
+              Posts about Deskwork, MagicReply, CMAForge, ARV Analyzer,
+              PlantVision, and PromptNexus: what each product does and who it is
+              for.
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/#products">See products</ButtonLink>
