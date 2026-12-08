@@ -23,7 +23,13 @@ type ClientWork = {
 
 type Stat = { label: string; value: string };
 type Pillar = { title: string; copy: string };
-type SneakPeek = { title: string; copy: string; tag: string };
+type SneakPeek = {
+  title: string;
+  copy: string;
+  tag: string;
+  imageSrc: string;
+  imageAlt: string;
+};
 
 const clientWork: ClientWork = {
   name: 'Dealer assistant',
@@ -62,11 +68,15 @@ const sneakPeeks: SneakPeek[] = [
     title: 'ListingPhoto',
     copy: 'Photo enhancement for real estate listings. Coming soon.',
     tag: 'In development',
+    imageSrc: '/images/listingphoto-logo.png',
+    imageAlt: 'ListingPhoto logo',
   },
   {
     title: 'ListingReels',
     copy: 'Listing videos for real estate marketing. Coming soon.',
     tag: 'In development',
+    imageSrc: '/images/listingreels-logo.png',
+    imageAlt: 'ListingReels logo',
   },
 ];
 
@@ -197,13 +207,25 @@ const ClientWorkCard = ({ work }: { work: ClientWork }) => (
 
 const SneakCard = ({ peek }: { peek: SneakPeek }) => (
   <div className="relative overflow-hidden rounded-2xl border border-white/60 bg-gradient-to-br from-indigo-500/10 via-white to-purple-200/30 p-5 shadow-card">
-    <div className="relative flex flex-col gap-2">
-      <span className="inline-flex w-fit rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-indigo-700">
-        {peek.tag}
-      </span>
+    <div className="relative flex items-center justify-between gap-3">
       <h3 className="text-lg font-semibold text-zinc-900 font-display">
         {peek.title}
       </h3>
+      <span className="inline-flex shrink-0 rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-indigo-700">
+        {peek.tag}
+      </span>
+    </div>
+    <div className="relative mt-4 flex items-start gap-4">
+      <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-indigo-50">
+        <Image
+          src={peek.imageSrc}
+          alt={peek.imageAlt}
+          width={48}
+          height={48}
+          sizes="48px"
+          className="h-12 w-12 object-contain"
+        />
+      </div>
       <p className="text-sm text-muted-foreground">{peek.copy}</p>
     </div>
   </div>
