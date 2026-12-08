@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import Home from '@/app/page';
 import { ProductArticle } from '@/components/site/ProductArticle';
-import { catalog, getProduct, productPath } from '@/lib/products';
+import { catalog, getProduct, liveProducts, productPath } from '@/lib/products';
 
 describe('product pages', () => {
   test.each(catalog)(
@@ -36,6 +36,17 @@ describe('product pages', () => {
 });
 
 describe('home product links stay on this site', () => {
+  test('the first headline names every live product', () => {
+    render(<Home />);
+    const headline = screen.getByRole('heading', { level: 1 });
+
+    liveProducts.forEach(product => {
+      expect(headline).toHaveTextContent(product.name);
+    });
+    expect(headline).not.toHaveTextContent('OBD-Droid');
+    expect(headline).not.toHaveTextContent(/ship faster/i);
+  });
+
   test('chips, titles, and the footer open the product page', () => {
     render(<Home />);
 

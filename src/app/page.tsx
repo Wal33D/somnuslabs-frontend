@@ -73,6 +73,15 @@ const sneakPeeks: SneakPeek[] = [
 const cn = (...classes: Array<string | undefined | false>) =>
   classes.filter(Boolean).join(' ');
 
+/** "A, B and C" — same join the rest of the site uses, no Oxford comma. */
+const joinNames = (names: string[]) => {
+  if (names.length <= 1) return names.join('');
+  const last = names[names.length - 1];
+  return `${names.slice(0, -1).join(', ')} and ${last}`;
+};
+
+const homeHeadline = `${joinNames(liveProducts.map(product => product.name))}.`;
+
 const Badge = ({ children }: { children: ReactNode }) => (
   <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
     {children}
@@ -216,7 +225,7 @@ const Home: React.FC = () => (
           <div className="space-y-6">
             <Eyebrow>Somnus Labs</Eyebrow>
             <h1 className="text-4xl sm:text-5xl leading-tight font-display text-zinc-900">
-              AI products that ship faster, learn faster, and stay on-brand.
+              {homeHeadline}
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
               Somnus Labs builds Deskwork, MagicReply, CMAForge, ARV Analyzer,
