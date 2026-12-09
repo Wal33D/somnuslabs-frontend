@@ -70,15 +70,23 @@ merge queue is the only test gate: Vercel builds whatever lands on `main` and do
 
 Environment variables (set in the Vercel project; names only):
 
-| Name               | Used by                                                                                                        |
-| ------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `SENDGRID_API_KEY` | `src/app/api/subscribeUser/route.ts`: required for the sign-up to work                                         |
-| `SENDGRID_LIST_ID` | the same route: the mailing list contacts are added to (optional; defaults to the Somnus Labs newsletter list) |
+| Name                                                 | Used by                                                                                                        |
+| ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `SENDGRID_API_KEY`                                   | `src/app/api/subscribeUser/route.ts`: required for the sign-up to work                                         |
+| `SENDGRID_LIST_ID`                                   | the same route: the mailing list contacts are added to (optional; defaults to the Somnus Labs newsletter list) |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN`               | the same route: the shared sign-up limit (optional; set by Vercel's Upstash integration)                       |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | the same, for an Upstash database made by hand (used ahead of the `KV_` pair)                                  |
 
 The sign-up route answers the browser with `{ ok: true }` or `{ ok: false, error }` only; SendGrid's own replies and
 errors go to the server log. It refuses posts from other sites, ignores sign-ups that fill the form's hidden field, and
-allows 5 sign-ups per client address per 10 minutes. That limit is kept in memory per serverless instance, so it slows a
-script down rather than capping it.
+allows 5 sign-ups per client address per 10 minutes.
+
+Without a shared store that limit is kept in memory per serverless instance, so it slows a script down rather than
+capping it. With an Upstash Redis database connected (Vercel Marketplace → Upstash, linked to the project, or the two
+`UPSTASH_REDIS_REST_*` values from an Upstash database made by hand), the count is shared by every instance and there is
+also a site-wide cap of 30 sign-ups an hour from all addresses together. Client addresses are stored only as hashes,
+and each counter expires with its window. If the store cannot be reached the route logs it and falls back to the
+in-memory limit, so a sign-up is never lost to a store outage.
 
 ## Where things are
 
