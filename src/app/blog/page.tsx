@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { posts } from '@/lib/posts';
+import { formatPostDate, posts } from '@/lib/posts';
 import { ButtonLink } from '@/components/ui';
 import { buildMetadata } from '@/lib/site';
 import { Footer } from '@/components/site/Footer';
@@ -22,13 +22,6 @@ export const metadata: Metadata = buildMetadata({
     'PromptNexus',
   ],
 });
-
-const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <div className="text-xs uppercase tracking-[0.3em] text-indigo-600 font-semibold">
@@ -88,7 +81,7 @@ const PostCard = ({
             </span>
           ))}
         </div>
-        <span className="text-muted-foreground">{formatDate(date)}</span>
+        <span className="text-muted-foreground">{formatPostDate(date)}</span>
       </div>
       <div className="space-y-2">
         <h2 className="text-xl font-semibold text-zinc-900 font-display group-hover:text-indigo-700">

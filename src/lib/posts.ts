@@ -420,3 +420,16 @@ export const posts: Post[] = [
 
 export const getPostBySlug = (slug: string) =>
   posts.find(post => post.slug === slug);
+
+/**
+ * Formats a post's YYYY-MM-DD date as a calendar day ("Dec 8, 2026").
+ * A date-only string parses as UTC midnight, so it is formatted in UTC;
+ * formatting in local time would show the previous day west of UTC.
+ */
+export const formatPostDate = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
