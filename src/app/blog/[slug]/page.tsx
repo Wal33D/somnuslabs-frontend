@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { posts, getPostBySlug } from '@/lib/posts';
+import { formatPostDate, posts, getPostBySlug } from '@/lib/posts';
 import { ButtonLink } from '@/components/ui';
 import { OG_IMAGE, SITE_URL, buildMetadata } from '@/lib/site';
 import { Footer } from '@/components/site/Footer';
@@ -57,13 +57,6 @@ const Section = ({
   </section>
 );
 
-const formatDate = (date: string) =>
-  new Date(date).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  });
-
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
@@ -101,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             <p className="text-lg text-muted-foreground">{post.description}</p>
             <div className="flex flex-wrap items-center gap-3 text-sm text-indigo-700">
               <span className="rounded-full bg-indigo-50 px-3 py-1 font-semibold">
-                {formatDate(post.date)}
+                {formatPostDate(post.date)}
               </span>
               {post.tags.map(tag => (
                 <span
