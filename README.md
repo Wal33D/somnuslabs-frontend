@@ -21,13 +21,13 @@ without them `/api/subscribeUser` answers with an error and everything else work
 
 Other scripts:
 
-| Command              | What it does                              |
-| -------------------- | ----------------------------------------- |
-| `npm run build`      | Production build (`next build`)           |
-| `npm start`          | Serve the production build                |
-| `npm run lint`       | ESLint (`next lint`, with Prettier rules) |
-| `npm test`           | Jest, once                                |
-| `npm run test:watch` | Jest in watch mode                        |
+| Command              | What it does                             |
+| -------------------- | ---------------------------------------- |
+| `npm run build`      | Production build (`next build`)          |
+| `npm start`          | Serve the production build               |
+| `npm run lint`       | ESLint CLI on `src`, with Prettier rules |
+| `npm test`           | Jest, once                               |
+| `npm run test:watch` | Jest in watch mode                       |
 
 `npm ci` runs `husky install`, which sets a pre-commit hook that runs `lint-staged` (Prettier and
 ESLint on the staged files).
